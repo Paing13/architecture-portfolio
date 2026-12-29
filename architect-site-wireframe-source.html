@@ -1,0 +1,100 @@
+<div id="architect-wireframe" aria-label="Architect organization website wireframe">
+  <style>
+    #architect-wireframe { --ink:#262521; --muted:#76746e; --line:#cbc9c3; --stone:#d9d7d2; --paper:#f6f4ef; --panel:#ebe9e3; --accent:#70786b; --dark:#393a36; color:var(--ink); font-family:Arial, Helvetica, sans-serif; background:var(--stone); padding:28px; box-sizing:border-box; }
+    #architect-wireframe * { box-sizing:border-box; }
+    #architect-wireframe .wf-eyebrow { margin:0 0 8px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    #architect-wireframe .wf-title { margin:0 0 24px; font:400 clamp(25px,4.5vw,44px)/1.05 Georgia, 'Times New Roman', serif; letter-spacing:-.045em; }
+    #architect-wireframe .wf-frame { overflow:hidden; border:1px solid var(--line); border-radius:24px; background:var(--paper); box-shadow:0 14px 34px rgba(38,37,33,.12); }
+    #architect-wireframe .stage { padding:18px; background:linear-gradient(135deg,#797a75 0%,#aaa9a1 42%,#696a65 100%); }
+    #architect-wireframe .background-label { display:flex; align-items:center; justify-content:center; min-height:72px; border:1px dashed rgba(246,244,239,.65); color:#f6f4ef; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+    #architect-wireframe .canvas { max-width:1040px; margin:-60px auto 0; border-radius:17px 17px 0 0; overflow:hidden; background:var(--paper); }
+    #architect-wireframe .top-nav { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; min-height:58px; padding:0 28px; border-bottom:1px solid var(--line); }
+    #architect-wireframe .mark { font-size:14px; font-weight:800; letter-spacing:-.05em; }
+    #architect-wireframe .nav-pill { display:flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:#e3e1dc; font-size:10px; }
+    #architect-wireframe .nav-pill span { padding:8px 11px; border-radius:999px; white-space:nowrap; }
+    #architect-wireframe .nav-pill .active { background:var(--dark); color:#fff; }
+    #architect-wireframe .contact { justify-self:end; border:1px solid var(--ink); border-radius:999px; padding:9px 15px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    #architect-wireframe .hero { display:grid; grid-template-columns:1.07fr .93fr; min-height:385px; }
+    #architect-wireframe .hero-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; padding:42px; }
+    #architect-wireframe .hero h2 { max-width:470px; margin:0; font:400 clamp(38px,6vw,74px)/.93 Georgia,'Times New Roman',serif; letter-spacing:-.07em; }
+    #architect-wireframe .hero p { max-width:360px; margin:20px 0 22px; color:var(--muted); font-size:12px; line-height:1.55; }
+    #architect-wireframe .button { display:inline-flex; align-items:center; gap:10px; border-radius:999px; padding:11px 16px; background:var(--dark); color:#fff; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    #architect-wireframe .button::before { content:'•'; font-size:15px; line-height:0; }
+    #architect-wireframe .media { position:relative; min-height:260px; overflow:hidden; background:repeating-linear-gradient(135deg, #d0cec8 0 1px, transparent 1px 14px), #aaa8a1; }
+    #architect-wireframe .media::after { content:''; position:absolute; inset:13% 15%; border:1px solid rgba(255,255,255,.75); }
+    #architect-wireframe .media span { position:absolute; z-index:1; left:18px; bottom:16px; color:#fff; font-size:10px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+    #architect-wireframe .section { padding:58px 42px; border-top:1px solid var(--line); }
+    #architect-wireframe .section-head { display:grid; grid-template-columns:.8fr 2.2fr; gap:24px; margin-bottom:28px; }
+    #architect-wireframe .section h3 { max-width:620px; margin:0; font:400 clamp(28px,4.4vw,50px)/1 Georgia,'Times New Roman',serif; letter-spacing:-.055em; }
+    #architect-wireframe .section-note { margin:7px 0 0; color:var(--muted); font-size:11px; line-height:1.5; }
+    #architect-wireframe .services { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); border-left:1px solid var(--line); }
+    #architect-wireframe .service { min-height:150px; padding:17px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--paper); }
+    #architect-wireframe .service small { color:var(--muted); font-size:10px; }
+    #architect-wireframe .service b { display:block; margin-top:50px; font:400 24px/1 Georgia,'Times New Roman',serif; letter-spacing:-.05em; }
+    #architect-wireframe .project-grid { display:grid; grid-template-columns:1.18fr .82fr; gap:12px; }
+    #architect-wireframe .project { position:relative; min-height:250px; padding:17px; overflow:hidden; color:#fff; background:linear-gradient(145deg,#757872,#484a46); }
+    #architect-wireframe .project:nth-child(2) { background:linear-gradient(145deg,#a9a79d,#6b6a63); }
+    #architect-wireframe .project::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(135deg, transparent 0 12px, rgba(255,255,255,.13) 12px 13px); }
+    #architect-wireframe .project > * { position:relative; z-index:1; }
+    #architect-wireframe .project small { font-size:10px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+    #architect-wireframe .project b { position:absolute; left:17px; right:17px; bottom:17px; font:400 26px/1 Georgia,'Times New Roman',serif; letter-spacing:-.055em; }
+    #architect-wireframe .project-side { display:grid; gap:12px; }
+    #architect-wireframe .project-side .project { min-height:119px; }
+    #architect-wireframe .project-side .project b { font-size:19px; }
+    #architect-wireframe .approach { display:grid; grid-template-columns:1fr 1fr; gap:36px; padding:50px 42px; background:#dfddd7; border-top:1px solid var(--line); }
+    #architect-wireframe .approach-copy p { max-width:360px; color:var(--muted); font-size:12px; line-height:1.6; }
+    #architect-wireframe .steps { border-top:1px solid #aaa8a1; }
+    #architect-wireframe .step { display:flex; justify-content:space-between; padding:13px 0; border-bottom:1px solid #aaa8a1; font-size:13px; }
+    #architect-wireframe .step span { color:var(--muted); font-size:10px; }
+    #architect-wireframe .cta { display:grid; grid-template-columns:1fr auto; align-items:end; gap:24px; padding:58px 42px; background:var(--dark); color:#f6f4ef; }
+    #architect-wireframe .cta h3 { max-width:620px; margin:0; font:400 clamp(34px,5vw,58px)/.96 Georgia,'Times New Roman',serif; letter-spacing:-.06em; }
+    #architect-wireframe .footer { padding:32px 42px 22px; background:var(--paper); }
+    #architect-wireframe .footer-links { display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:22px; }
+    #architect-wireframe .footer-links b { display:block; margin-bottom:10px; font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
+    #architect-wireframe .footer-links span { display:block; margin:5px 0; color:var(--accent); font-size:12px; font-weight:700; }
+    #architect-wireframe .wordmark { margin-top:45px; overflow:hidden; color:var(--ink); font-size:clamp(56px,12vw,150px); font-weight:800; letter-spacing:-.11em; line-height:.75; white-space:nowrap; }
+    #architect-wireframe .footer-base { display:flex; justify-content:space-between; gap:12px; margin-top:23px; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+    #architect-wireframe .mobile-label { margin:34px 0 12px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    #architect-wireframe .mobile { width:min(100%,320px); margin:auto; overflow:hidden; border:1px solid var(--line); border-radius:25px; background:var(--paper); box-shadow:0 10px 28px rgba(38,37,33,.12); }
+    #architect-wireframe .mobile-top { display:flex; justify-content:space-between; padding:17px 18px; border-bottom:1px solid var(--line); font-size:12px; font-weight:800; }
+    #architect-wireframe .mobile-hero { padding:25px 18px 0; }
+    #architect-wireframe .mobile-hero h3 { margin:0 0 17px; font:400 43px/.94 Georgia,'Times New Roman',serif; letter-spacing:-.07em; }
+    #architect-wireframe .mobile-media { min-height:170px; margin:0 -18px; background:repeating-linear-gradient(135deg, #c8c6bf 0 1px, transparent 1px 12px),#92938d; }
+    #architect-wireframe .mobile-block { padding:28px 18px; border-top:1px solid var(--line); }
+    #architect-wireframe .mobile-card { min-height:116px; margin-top:10px; padding:13px; background:#8a8c86; color:#fff; font:400 21px/1 Georgia,'Times New Roman',serif; }
+    #architect-wireframe .mobile-footer { padding:25px 18px 16px; background:#dedcd6; }
+    #architect-wireframe .mobile-footer .mini-wordmark { margin-top:35px; font-size:58px; font-weight:800; letter-spacing:-.11em; line-height:.7; }
+    @media (max-width:620px) { #architect-wireframe { padding:17px; } #architect-wireframe .stage { padding:10px; } #architect-wireframe .canvas { margin-top:-44px; } #architect-wireframe .top-nav { grid-template-columns:1fr auto; padding:0 16px; } #architect-wireframe .nav-pill, #architect-wireframe .contact { display:none; } #architect-wireframe .top-nav::after { content:'MENU'; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:.11em; } #architect-wireframe .hero { grid-template-columns:1fr; } #architect-wireframe .hero-copy { min-height:280px; padding:29px 23px; } #architect-wireframe .hero h2 { font-size:47px; } #architect-wireframe .media { min-height:180px; } #architect-wireframe .section, #architect-wireframe .approach, #architect-wireframe .cta, #architect-wireframe .footer { padding-left:23px; padding-right:23px; } #architect-wireframe .section-head, #architect-wireframe .approach, #architect-wireframe .cta { grid-template-columns:1fr; } #architect-wireframe .services { grid-template-columns:1fr; } #architect-wireframe .service { min-height:110px; } #architect-wireframe .service b { margin-top:24px; } #architect-wireframe .project-grid { grid-template-columns:1fr; } #architect-wireframe .project-side { grid-template-columns:1fr 1fr; } #architect-wireframe .footer-links { grid-template-columns:1fr 1fr; } #architect-wireframe .footer-links > :last-child { grid-column:span 2; } }
+  </style>
+  <p class="wf-eyebrow">Responsive homepage wireframe</p>
+  <h1 class="wf-title">Architect organization · approved design direction</h1>
+  <section class="wf-frame" aria-label="Desktop homepage wireframe">
+    <div class="stage">
+      <div class="background-label">Full-screen muted architectural photography / texture</div>
+      <main class="canvas">
+        <nav class="top-nav" aria-label="Primary navigation">
+          <div class="mark">[ STUDIO MARK ]</div>
+          <div class="nav-pill"><span>Studio</span><span>Services</span><span class="active">Projects</span></div>
+          <div class="contact">Contact ↗</div>
+        </nav>
+        <section class="hero">
+          <div class="hero-copy"><p class="wf-eyebrow">Independent architecture studio</p><h2>Spaces shaped by place, people, and possibility.</h2><p>Short studio statement introducing the practice, its point of view, and the kind of work it creates.</p><span class="button">View selected work</span></div>
+          <div class="media"><span>Hero architecture image</span></div>
+        </section>
+        <section class="section">
+          <div class="section-head"><p class="wf-eyebrow">What we do</p><div><h3>Designing enduring places at every scale.</h3><p class="section-note">Concise introduction to the studio’s multidisciplinary services.</p></div></div>
+          <div class="services"><div class="service"><small>01</small><b>Architecture</b></div><div class="service"><small>02</small><b>Interior Design</b></div><div class="service"><small>03</small><b>Master Planning</b></div></div>
+        </section>
+        <section class="section">
+          <div class="section-head"><p class="wf-eyebrow">Selected work</p><div><h3>Projects grounded in their setting.</h3></div></div>
+          <div class="project-grid"><div class="project"><small>Residential · 2025</small><b>Horizon House</b></div><div class="project-side"><div class="project"><small>Hospitality</small><b>River Pavilion</b></div><div class="project"><small>Workplace</small><b>North Studio</b></div></div></div>
+        </section>
+        <section class="approach"><div class="approach-copy"><p class="wf-eyebrow">Studio approach</p><h3>Thoughtful process. Lasting impact.</h3><p>A visual, concise explanation of how the organization collaborates with clients from insight through construction.</p></div><div class="steps"><div class="step"><b>Discover</b><span>01</span></div><div class="step"><b>Define</b><span>02</span></div><div class="step"><b>Deliver</b><span>03</span></div></div></section>
+        <section class="cta"><div><p class="wf-eyebrow">Start a conversation</p><h3>Have a place in mind?</h3></div><span class="button">Get in touch</span></section>
+        <footer class="footer"><div class="footer-links"><div><b>Studio</b><span>About</span><span>Approach</span><span>Journal</span></div><div><b>Explore</b><span>Projects</span><span>Services</span><span>Insights</span></div><div><b>Connect</b><span>Contact</span><span>Instagram ↗</span><span>LinkedIn ↗</span></div></div><div class="wordmark">STUDIO NAME</div><div class="footer-base"><span>© 2026 Studio Name</span><span>Privacy · Terms</span></div></footer>
+      </main>
+    </div>
+  </section>
+  <p class="mobile-label">Mobile layout — same story, single-column flow</p>
+  <section class="mobile" aria-label="Mobile homepage wireframe"><div class="mobile-top"><span>[ MARK ]</span><span>MENU</span></div><div class="mobile-hero"><p class="wf-eyebrow">Architecture studio</p><h3>Spaces shaped by possibility.</h3><span class="button">View work</span><div class="mobile-media"></div></div><div class="mobile-block"><p class="wf-eyebrow">Selected work</p><div class="mobile-card">Horizon House</div><div class="mobile-card">River Pavilion</div></div><div class="mobile-footer"><p class="wf-eyebrow">Connect</p><b>Contact<br>Instagram<br>LinkedIn</b><div class="mini-wordmark">STUDIO</div></div></section>
+</div>

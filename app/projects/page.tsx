@@ -1,0 +1,3 @@
+import { ProjectCard } from "@/components/project-card";
+import { projects } from "@/data/projects";
+export default function ProjectsPage() { return <><section className="page-hero projects-hero"><div><p className="eyebrow">Selected projects</p><h1>Work with a sense of <em>place.</em></h1></div><p>A selection of residential, hospitality, workplace, and public-realm projects by the studio.</p></section><div className="project-filters"><button className="is-active">All work</button><button>Architecture</button><button>Interiors</button><button>Planning</button></div><section className="projects-archive">{projects.map((project)=> <ProjectCard project={project} key={project.slug} archive />)}</section></> }
